@@ -1,102 +1,46 @@
-import { motion } from 'framer-motion';
 import './Hero.css';
+import videoClaudeUrl from '../assets/video-claude.mp4';
 
 const Hero = () => {
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section id="home" className="hero-section">
-      <div className="hero-content">
-        <motion.h1
-          className="hero-title"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
-          <span className="texas-text">Texas</span>
-          <span className="claude-text">Claude Builder Club</span>
-        </motion.h1>
-
-        <motion.p
-          className="hero-subtitle"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          Building the future with AI in the Lone Star State 🤠
-        </motion.p>
-
-        <motion.div
-          className="hero-buttons"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <button
-            onClick={() => scrollToSection('join')}
-            className="btn-primary"
+    <section className="hero-section">
+      <div className="hero-container">
+        <div className="hero-video">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="video-element"
+            onError={(e) => {
+              console.log('Video failed to load:', e);
+              e.target.style.display = 'none';
+              e.target.nextElementSibling.style.display = 'flex';
+            }}
+            onLoadStart={() => console.log('Video loading started')}
+            onCanPlay={() => console.log('Video can play')}
           >
-            Join the Club
-          </button>
-          <button
-            onClick={() => scrollToSection('about')}
-            className="btn-secondary"
-          >
-            Learn More
-          </button>
-        </motion.div>
-      </div>
-
-      <div className="hero-background">
-        <motion.div
-          className="floating-star"
-          animate={{
-            y: [-20, 20, -20],
-            rotate: [0, 180, 360]
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          ⭐
-        </motion.div>
-        <motion.div
-          className="floating-star star-2"
-          animate={{
-            y: [20, -20, 20],
-            rotate: [360, 180, 0]
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1
-          }}
-        >
-          ✨
-        </motion.div>
-        <motion.div
-          className="floating-star star-3"
-          animate={{
-            y: [-15, 15, -15],
-            x: [-10, 10, -10]
-          }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2
-          }}
-        >
-          🌟
-        </motion.div>
+            <source src={videoClaudeUrl} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="video-placeholder">
+            <div className="placeholder-content">
+              <div className="placeholder-icon">🎥</div>
+              <div className="placeholder-text">video-claude.mp4</div>
+              <div className="placeholder-subtitle">Place video file in /public folder</div>
+            </div>
+          </div>
+        </div>
+        <div className="hero-text">
+          <h1>Welcome to Texas Claude Builder Club</h1>
+          <p>Empowering UT Austin students to build the future with AI through hands-on learning, collaboration, and responsible innovation.</p>
+          <div className="hero-features">
+            <div>Free Claude Pro access</div>
+            <div>$50 monthly API credits</div>
+            <div>Weekly workshops & build nights</div>
+            <div>AI ethics & community</div>
+          </div>
+        </div>
       </div>
     </section>
   );
